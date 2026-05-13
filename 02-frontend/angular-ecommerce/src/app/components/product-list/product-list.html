@@ -1,0 +1,76 @@
+@if (products().length > 0) {
+  <div class="product-grid">
+    @for (product of products(); track product.id) {
+      <article class="product-card">
+        <div class="product-card__image-wrapper">
+          <a [routerLink]="['/products', product.id]">
+            <img [ngSrc]="product.imageUrl"
+                 width="300"
+                 height="270"
+                 class="product-card__img"
+                 alt="{{ product.name }}"
+                 (error)="$any($event.target).src = 'images/products/placeholder.png'">
+          </a>
+        </div>
+
+        <div class="product-card__content">
+          <span class="product-card__category">{{ product.category.categoryName }}</span>
+
+          <a [routerLink]="['/products', product.id]" class="product-card__title-link">
+            <h3 class="product-card__title">{{ product.name }}</h3>
+          </a>
+
+          <div class="product-card__footer">
+            <span class="product-card__price">{{ product.unitPrice | currency: 'USD' }}</span>
+            <button (click)="addToCart(product)" class="btn-cart">
+              <i class="bi bi-plus-lg"></i> Add
+            </button>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+}
+
+@if (products().length === 0) {
+  <div class="no-results-container">
+    <div class="no-results-content">
+      <i class="bi bi-search"></i>
+      <h3>No products found</h3>
+      <p>Try searching for something else or check your spelling.</p>
+    </div>
+  </div>
+}
+
+@if (products().length > 0) {
+  <div class="pagination-bar">
+    <div class="pagination-bar__left">
+      <span class="pagination-bar__count">
+        Showing <strong>{{ products().length }}</strong> of {{ totalElements() }} products
+      </span>
+
+      <div class="pagination-bar__select-group">
+        <label for="pageSize">Items per page</label>
+        <div class="custom-select-wrapper">
+          <select id="pageSize" #pageSelect (change)="updatePageSize(pageSelect.value)" class="custom-select">
+            @for (size of [5, 10, 20, 50]; track size) {
+              <option [value]="size" [selected]="pageSize() === size">{{ size }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="pagination-bar__nav">
+      <ngb-pagination
+        class="d-flex m-0"
+        [(page)]="pageNumber"
+        [pageSize]="pageSize()"
+        [collectionSize]="totalElements()"
+        [maxSize]="5"
+        [boundaryLinks]="true"
+        (pageChange)="listProducts()">
+      </ngb-pagination>
+    </div>
+  </div>
+}

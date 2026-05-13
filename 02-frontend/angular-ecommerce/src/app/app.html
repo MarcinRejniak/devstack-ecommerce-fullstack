@@ -1,0 +1,41 @@
+<header class="navbar sticky-top">
+  <div class="container navbar__container">
+    <a routerLink="/products" class="navbar__brand">
+      <i class="bi bi-stack"></i> DEVSTACK
+    </a>
+    <div class="navbar__search">
+      <app-search></app-search>
+    </div>
+    <div class="navbar__actions">
+      <app-login></app-login>
+      <app-cart-status></app-cart-status>
+    </div>
+  </div>
+</header>
+
+<main class="container main-layout">
+  <aside class="main-layout__sidebar">
+    <div class="sidebar-wrapper">
+      <app-product-category-menu></app-product-category-menu>
+    </div>
+  </aside>
+
+  <section class="main-layout__content">
+    <div class="content-wrapper">
+      <router-outlet></router-outlet>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer__text">
+      © 2026 DevStack Shop. Built with Angular & Spring Boot.
+    </p>
+    <div class="footer__links">
+      <a routerLink="/privacy">Privacy Policy</a>
+      <a routerLink="/terms">Terms of Service</a>
+      <a routerLink="/contact">Contact</a>
+    </div>
+  </div>
+</footer>

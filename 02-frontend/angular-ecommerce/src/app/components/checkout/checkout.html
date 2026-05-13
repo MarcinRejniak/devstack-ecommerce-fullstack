@@ -1,0 +1,247 @@
+<div class="checkout-container">
+  <div class="checkout-card">
+    <header class="checkout-header">
+      <h1>Checkout</h1>
+      <p>Please fill in the details below to complete your order.</p>
+    </header>
+
+    <form [formGroup]="checkoutFormGroup" (ngSubmit)="onSubmit()">
+
+      <section formGroupName="customer" class="form-section">
+        <h2 class="section-title"><i class="fa fa-user"></i> Customer Information</h2>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="firstName">First Name</label>
+            <input id="firstName" formControlName="firstName" type="text" placeholder="e.g. John">
+
+            @if (firstName?.invalid && (firstName?.dirty || firstName?.touched)) {
+              <div class="validation-error">
+                @if (firstName?.errors?.['required'] || firstName?.errors?.['notOnlyWhitespace']) {
+                  <span>First name is required.</span>
+                }
+                @if (firstName?.errors?.['minlength']) {
+                  <span>Must be at least 2 characters long.</span>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="lastName">Last Name</label>
+            <input id="lastName" formControlName="lastName" type="text" placeholder="e.g. Doe">
+
+            @if (lastName?.invalid && (lastName?.dirty || lastName?.touched)) {
+              <div class="validation-error">
+                @if (lastName?.errors?.['required'] || lastName?.errors?.['notOnlyWhitespace']) {
+                  <span>Last name is required.</span>
+                }
+                @if (lastName?.errors?.['minlength']) {
+                  <span>Must be at least 2 characters long.</span>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="form-field full-width">
+            <label for="email">Email Address</label>
+            <input id="email" formControlName="email" type="email" placeholder="john.doe@example.com">
+
+            @if (email?.invalid && (email?.dirty || email?.touched)) {
+              <div class="validation-error">
+                @if (email?.errors?.['required']) {
+                  <span>Email is required.</span>
+                }
+                @if (email?.errors?.['pattern']) {
+                  <span>Must be a valid email format.</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section formGroupName="shippingAddress" class="form-section">
+        <h2 class="section-title"><i class="fa fa-truck"></i> Shipping Address</h2>
+        <div class="form-grid">
+          <div class="form-field full-width">
+            <label for="shipping-country">Country</label>
+            <select id="shipping-country" formControlName="country" (change)="getStates('shippingAddress')" class="form-select">
+              <option value="">Select Country</option>
+              @for (country of countries(); track country.name) {
+                <option [value]="country.slug">{{ country.name }}</option>
+              }
+            </select>
+            @if (shippingAddressCountry?.invalid && (shippingAddressCountry?.dirty || shippingAddressCountry?.touched)) {
+              <div class="validation-error"><span>Country is required.</span></div>
+            }
+          </div>
+
+          <div class="form-field full-width">
+            <label for="shipping-street">Street</label>
+            <input id="shipping-street" formControlName="street" type="text">
+            @if (shippingAddressStreet?.invalid && (shippingAddressStreet?.dirty || shippingAddressStreet?.touched)) {
+              <div class="validation-error"><span>Street is required.</span></div>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="shipping-city">City</label>
+            <input id="shipping-city" formControlName="city" type="text">
+            @if (shippingAddressCity?.invalid && (shippingAddressCity?.dirty || shippingAddressCity?.touched)) {
+              <div class="validation-error"><span>City is required.</span></div>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="shipping-state">State</label>
+            <select id="shipping-state" formControlName="state" class="form-select">
+              @for (state of shippingAddressStates(); track state.name) {
+                <option [value]="state.name">{{ state.name }}</option>
+              }
+            </select>
+            @if (shippingAddressState?.invalid && (shippingAddressState?.dirty || shippingAddressState?.touched)) {
+              <div class="validation-error"><span>State is required.</span></div>
+            }
+          </div>
+
+          <div class="form-field full-width">
+            <label for="shipping-zipCode">Zip Code</label>
+            <input id="shipping-zipCode" formControlName="zipCode" type="text">
+            @if (shippingAddressZipCode?.invalid && (shippingAddressZipCode?.dirty || shippingAddressZipCode?.touched)) {
+              <div class="validation-error"><span>Zip code is required.</span></div>
+            }
+          </div>
+        </div>
+      </section>
+
+      <div class="checkbox-group">
+        <label class="checkbox-container">
+          <input type="checkbox" (change)="copyShippingAddressToBillingAddress($event)">
+          <span class="checkbox-text">Billing address same as shipping</span>
+        </label>
+      </div>
+
+      <section formGroupName="billingAddress" class="form-section">
+        <h2 class="section-title"><i class="fa fa-home"></i> Billing Address</h2>
+        <div class="form-grid">
+          <div class="form-field full-width">
+            <label for="billing-country">Country</label>
+            <select id="billing-country" formControlName="country" (change)="getStates('billingAddress')" class="form-select">
+              <option value="">Select Country</option>
+              @for (country of countries(); track country.name) {
+                <option [value]="country.slug">{{ country.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-field full-width">
+            <label for="billing-street">Street</label>
+            <input id="billing-street" formControlName="street" type="text">
+          </div>
+
+          <div class="form-field">
+            <label for="billing-city">City</label>
+            <input id="billing-city" formControlName="city" type="text">
+          </div>
+
+          <div class="form-field">
+            <label for="billing-state">State</label>
+            <select id="billing-state" formControlName="state" class="form-select">
+              @for (state of billingAddressStates(); track state.name) {
+                <option [value]="state.name">{{ state.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-field full-width">
+            <label for="billing-zipCode">Zip Code</label>
+            <input id="billing-zipCode" formControlName="zipCode" type="text">
+          </div>
+        </div>
+      </section>
+
+      <section formGroupName="creditCard" class="form-section">
+        <h2 class="section-title"><i class="fa fa-credit-card"></i> Payment Information</h2>
+
+        <div class="form-grid">
+          <div class="form-field full-width">
+            <label for="cardType">Card Type</label>
+            <select id="cardType" formControlName="cardType" class="form-select">
+              <option value="">Select Card Type...</option>
+              <option value="Visa">Visa</option>
+              <option value="Mastercard">Mastercard</option>
+              <option value="American Express">American Express</option>
+            </select>
+            @if (creditCardType?.invalid && (creditCardType?.dirty || creditCardType?.touched)) {
+              <div class="validation-error"><span>Card type is required.</span></div>
+            }
+          </div>
+
+          <div class="form-field full-width">
+            <label for="nameOnCard">Name on Card</label>
+            <input id="nameOnCard" formControlName="nameOnCard" type="text" placeholder="Full name as displayed on card">
+            @if (creditCardNameOnCard?.invalid && (creditCardNameOnCard?.dirty || creditCardNameOnCard?.touched)) {
+              <div class="validation-error"><span>Name on card is required.</span></div>
+            }
+          </div>
+
+          <div class="form-field full-width">
+            <label for="cardNumber">Card Number</label>
+            <input id="cardNumber" formControlName="cardNumber" type="text" placeholder="1234 5678 9101 1121">
+            @if (creditCardNumber?.invalid && (creditCardNumber?.dirty || creditCardNumber?.touched)) {
+              <div class="validation-error"><span>Must be 16 digits.</span></div>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="expirationMonth">Expiration Month</label>
+            <select id="expirationMonth" formControlName="expirationMonth" class="form-select">
+              @for (month of creditCardMonths(); track month) { <option>{{ month }}</option> }
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="expirationYear">Expiration Year</label>
+            <select id="expirationYear" formControlName="expirationYear" (change)="handleMonthsAndYears()" class="form-select">
+              @for (year of creditCardYears(); track year) { <option>{{ year }}</option> }
+            </select>
+          </div>
+
+          <div class="form-field full-width">
+            <label for="securityCode">Security Code (CVV)</label>
+            <input id="securityCode" formControlName="securityCode" type="password" placeholder="123" maxlength="3">
+            @if (creditCardSecurityCode?.invalid && (creditCardSecurityCode?.dirty || creditCardSecurityCode?.touched)) {
+              <div class="validation-error"><span>Must be 3 digits.</span></div>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section order-review">
+        <h2 class="section-title"><i class="fa fa-shopping-cart"></i> Review Your Order</h2>
+        <div class="review-box">
+          <div class="review-row">
+            <span class="label">Total Quantity:</span>
+            <span class="value">{{ cartService.totalQuantity() }}</span>
+          </div>
+          <div class="review-row">
+            <span class="label">Shipping:</span>
+            <span class="value free">FREE</span>
+          </div>
+          <div class="review-row total">
+            <span class="label">Total Price:</span>
+            <span class="value">{{ cartService.totalPrice() | currency: 'USD' }}</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-purchase" [disabled]="checkoutFormGroup.invalid">
+          Complete Purchase
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

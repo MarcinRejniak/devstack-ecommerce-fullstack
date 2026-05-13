@@ -1,0 +1,34 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: devstack-db
+    restart: always
+    environment:
+      MYSQL_DATABASE: full-stack-ecommerce
+      MYSQL_USER: springstudent
+      MYSQL_PASSWORD: springstudent
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./03-db-scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./01-backend/spring-boot-ecommerce
+      dockerfile: Dockerfile
+    container_name: devstack-backend
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/full-stack-ecommerce?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: springstudent
+      SPRING_DATASOURCE_PASSWORD: springstudent
+    depends_on:
+      db:
+        condition: service_healthy

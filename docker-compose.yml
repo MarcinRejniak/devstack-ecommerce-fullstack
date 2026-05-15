@@ -11,7 +11,7 @@ services:
     ports:
       - "3306:3306"
     volumes:
-      - ./03-db-scripts:/docker-entrypoint-initdb.d
+      - devstack-db-data:/var/lib/mysql
     healthcheck:
       test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}" ]
       interval: 5s
@@ -42,3 +42,6 @@ services:
       - "4200:80"
     depends_on:
       - backend
+
+volumes:
+  devstack-db-data:

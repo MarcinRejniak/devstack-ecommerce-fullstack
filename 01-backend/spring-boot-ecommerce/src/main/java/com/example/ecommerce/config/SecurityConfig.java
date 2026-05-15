@@ -16,7 +16,7 @@ import org.springframework.web.accept.HeaderContentNegotiationStrategy;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) {
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(authorize -> authorize
                 .requestMatchers("/api/products/**", "/api/product-categories/**",
                         "/api/countries/**", "/api/states/**").permitAll()

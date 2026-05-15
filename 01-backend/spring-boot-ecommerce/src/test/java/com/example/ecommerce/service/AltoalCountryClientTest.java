@@ -3,13 +3,14 @@ package com.example.ecommerce.service;
 import com.example.ecommerce.dto.CountryDto;
 import com.example.ecommerce.dto.StateDto;
 import com.example.ecommerce.webclient.altoal.AltoalCountryClient;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
-import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 import java.util.Map;
@@ -36,7 +37,7 @@ class AltoalCountryClientTest {
     }
 
     @Test
-    void should_return_mapped_countries_when_api_responds_with_success() {
+    void should_return_mapped_countries_when_api_responds_with_success() throws JsonProcessingException {
 
 //        given
         Map<String, Object> mockResponse = Map.of(
@@ -60,7 +61,7 @@ class AltoalCountryClientTest {
     }
 
     @Test
-    void should_return_mapped_states_when_api_responds_with_success() {
+    void should_return_mapped_states_when_api_responds_with_success() throws JsonProcessingException {
 
 //        given
         Map<String, Object> mockResponse = Map.of(
@@ -104,7 +105,7 @@ class AltoalCountryClientTest {
     }
 
     @Test
-    void should_return_empty_list_when_json_is_missing_fields() {
+    void should_return_empty_list_when_json_is_missing_fields() throws JsonProcessingException {
 
 //        given
         Map<String, Object> mockResponse = Map.of("data", Map.of());
